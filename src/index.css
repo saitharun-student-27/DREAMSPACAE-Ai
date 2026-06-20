@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Outfit:wght@100;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Rustic Roadway';
+  src: url('/fonts/RusticRoadway.woff2') format('woff2'),
+       url('/fonts/RusticRoadway.woff') format('woff'),
+       url('/fonts/RusticRoadway.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #020208;
+  color: #f1f5f9; /* Slate 100 for high accessibility contrast */
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+}
+
+/* Custom Scrollbar for cosmic theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 2, 8, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(106, 13, 173, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.6);
+}
+
+/* Premium Glassmorphic Elements - Brighter panels with stronger blur */
+.glass-panel {
+  background: rgba(16, 13, 50, 0.46);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.45);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel-heavy {
+  background: rgba(8, 6, 26, 0.8);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Neon glow border effect */
+.glass-border-glow {
+  position: relative;
+}
+
+.glass-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.38), rgba(106, 13, 173, 0.18), rgba(255, 8, 68, 0.38));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Cosmic glows */
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+}
+
+.glow-purple {
+  box-shadow: 0 0 30px rgba(106, 13, 173, 0.2);
+}
+
+.text-glow {
+  text-shadow: 0 0 15px rgba(0, 242, 254, 0.25), 0 0 30px rgba(106, 13, 173, 0.15);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 15px rgba(106, 13, 173, 0.45), 0 0 30px rgba(255, 8, 68, 0.25);
+}
+
+/* Polished Cormorant Garamond title styling */
+.hero-title-polished {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #ffffff; /* pure white for contrast */
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(0, 242, 254, 0.25), 0 0 60px rgba(106, 13, 173, 0.15);
+  letter-spacing: -0.0105em;
+}
+
+/* Custom radial background glow circles */
+.cosmic-radial-cyan {
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.1) 0%, transparent 60%);
+}
+
+.cosmic-radial-purple {
+  background: radial-gradient(circle, rgba(106, 13, 173, 0.12) 0%, transparent 60%);
+}
+
+.cosmic-radial-pink {
+  background: radial-gradient(circle, rgba(255, 8, 68, 0.08) 0%, transparent 65%);
+}
+
+/* Custom interactive animation for buttons with aurora gradient styling & animated breathing glow */
+.btn-cosmic {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid rgba(0, 242, 254, 0.35);
+  background: linear-gradient(135deg, rgba(29, 18, 69, 0.8) 0%, rgba(10, 8, 32, 0.95) 100%);
+  border-radius: 9999px; /* Pill-shaped */
+  animation: btnGlow 3.5s infinite alternate ease-in-out;
+}
+
+.btn-cosmic:hover {
+  border-color: rgba(0, 242, 254, 0.85);
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.45), 0 0 50px rgba(106, 13, 173, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-cosmic::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.05) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg) translateX(-100%);
+  transition: none;
+}
+
+.btn-cosmic:hover::after {
+  animation: shine 1.6s ease-in-out;
+}
+
+@keyframes shine {
+  100% {
+    transform: skewX(-25deg) translateX(100%);
+  }
+}
+
+@keyframes btnGlow {
+  0% { 
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.12), 0 0 16px rgba(106, 13, 173, 0.05); 
+    border-color: rgba(0, 242, 254, 0.25);
+  }
+  100% { 
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.35), 0 0 35px rgba(106, 13, 173, 0.2); 
+    border-color: rgba(0, 242, 254, 0.55);
+  }
+}
+
+/* Hide native file upload visual style */
+input[type="file"]::file-selector-button {
+  display: none;
+}
+
+/* Custom Canvas styling */
+.three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
